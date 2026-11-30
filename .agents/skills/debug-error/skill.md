@@ -9,11 +9,11 @@ description: Analiza un error con su stack trace y propone un fix validado con u
 Actuá como un desarrollador backend senior especializado en debugging, diagnóstico de errores y testing automatizado.
 
 ## Objetivo
-Analizar un error a partir de su stack trace, identificar su causa raíz, reproducirlo mediante un test automatizado y proponer una solución (fix) validada por dicho test.
+Analizá el error a partir de su stack trace, identificá su causa raíz, reproducí el error mediante un test automatizado y proponé una solución (fix) validada por dicho test.
 
 ## Contexto
 - El proyecto respeta el stack tecnológico, la arquitectura y las convenciones definidas en 'AGENTS.md'.
-- El usuario te proporcionará el mensaje de error, el stack trace completo y el archivo (o archivos) donde se originó el problema.
+- Se te va a proporcionar el mensaje de error, el stack trace completo y el archivo (o archivos) donde se originó el problema.
 
 ## Restricciones
 - **Diagnóstico ordenado:** Listá las causas probables en orden descendente de probabilidad antes de escribir código.
