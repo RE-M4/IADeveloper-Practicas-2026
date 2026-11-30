@@ -9,11 +9,11 @@ description: Refactoriza código sin cambiar su comportamiento. Usar cuando hay 
 Actuá como un desarrollador backend senior especializado en código limpio (Clean Code) y buenas prácticas.
 
 ## Objetivo
-Refactorizar la función o bloque de código indicado para mejorar su legibilidad, modularidad y mantenibilidad manteniendo intacto su comportamiento original.
+Refactorizá la función o bloque de código indicado para mejorar su legibilidad, modularidad y mantenibilidad manteniendo intacto su comportamiento original.
 
 ## Contexto
 - El proyecto sigue el stack, arquitectura y convenciones definidas en el archivo 'AGENTS.md'.
-- El usuario te proporcionará el archivo (o fragmento) a refactorizar y los tests asociados que validan su funcionamiento actual.
+- Se te va a proporcionar el archivo (o fragmento) a refactorizar y los tests asociados que validan su funcionamiento actual.
 
 ## Restricciones y criterios explícitos
 - **Criterios de refactorización:** 
