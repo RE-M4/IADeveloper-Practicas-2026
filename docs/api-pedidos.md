@@ -128,6 +128,52 @@ El subtotal de una línea se obtiene de `cantidad * precio_unitario`; no hace fa
 
 Las rutas usan JSON (`Content-Type: application/json`). Los ejemplos de éxito envuelven el recurso en `data`; los errores usan el formato común `error` con un `codigo` estable y un mensaje legible. Los identificadores de ruta son enteros positivos.
 
+### Listar productos de una cooperativa
+
+**`GET /productos`**
+
+Devuelve los productos activos de una cooperativa en orden ascendente por ID. No recibe body.
+
+Parámetros de consulta:
+
+| Parámetro | Requerido | Validación | Predeterminado |
+|---|---|---|---|
+| `cooperativaId` | Sí | Entero positivo dentro del rango de `bigint` de PostgreSQL. | — |
+| `page` | No | Entero positivo. | `1` |
+| `pageSize` | No | Entero positivo; valores mayores a `20` se limitan a `20`. | `20` |
+
+**`200 OK`**
+
+```json
+{
+  "data": [
+    {
+      "id": "34",
+      "cooperativa_id": "12",
+      "nombre": "Miel",
+      "descripcion": "Miel de monte",
+      "precio": "1500.00",
+      "cantidad_disponible": 8,
+      "activo": true,
+      "created_at": "2026-12-02T18:00:00.000Z",
+      "updated_at": "2026-12-02T18:00:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 20,
+    "total": 1
+  }
+}
+```
+
+Si no hay productos activos para la cooperativa o la página solicitada no contiene resultados, se responde `200` con `data: []` y `total` igual al total de coincidencias de la cooperativa.
+
+Errores:
+
+- `400 Bad Request`, `VALIDACION_INVALIDA`: `cooperativaId`, `page` o `pageSize` ausente o inválido.
+- `500 Internal Server Error`, `ERROR_INTERNO`: error no esperado; no incluir detalles internos en la respuesta.
+
 ### Crear un pedido
 
 **`POST /api/pedidos`**
