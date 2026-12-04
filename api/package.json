@@ -6,7 +6,7 @@
     "build": "tsc",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/src/server.js",
-    "test": "tsx --test test/productos.test.ts",
+    "test": "tsx --test test/productos.test.ts test/pedidos.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
