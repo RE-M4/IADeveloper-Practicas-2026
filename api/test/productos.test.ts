@@ -59,6 +59,32 @@ describe("GET /productos", () => {
     );
   });
 
+  it("rechaza tamaños de página inválidos en el servicio", async () => {
+    for (const pageSize of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+      await assert.rejects(
+        () =>
+          productosService.listar({
+            cooperativaId: "12",
+            page: 1,
+            pageSize,
+          }),
+        RangeError,
+      );
+    }
+  });
+
+  it("rechaza desplazamientos fuera del rango seguro en el servicio", async () => {
+    await assert.rejects(
+      () =>
+        productosService.listar({
+          cooperativaId: "12",
+          page: Number.MAX_SAFE_INTEGER,
+          pageSize: 20,
+        }),
+      RangeError,
+    );
+  });
+
   it("devuelve productos paginados para la cooperativa", async () => {
     const resultado: ResultadoProductos = {
       data: [producto],
