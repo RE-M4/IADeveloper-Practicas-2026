@@ -10,10 +10,16 @@ import {
   productosService,
   ServicioProductos,
 } from "./services/productos.service";
+import { crearVentasRouter } from "./routes/ventas.routes";
+import {
+  ventasService,
+  ServicioVentas,
+} from "./services/ventas.service";
 
 export function crearApp(
   servicio: ServicioProductos = productosService,
   servicioPedidos: ServicioPedidos = pedidosService,
+  servicioVentas: ServicioVentas = ventasService,
 ): Express {
   const app = express();
 
@@ -22,6 +28,7 @@ export function crearApp(
   const pedidosRouter = crearPedidosRouter(servicioPedidos);
   app.use("/pedidos", pedidosRouter);
   app.use("/api/pedidos", pedidosRouter);
+  app.use("/api/cooperativas", crearVentasRouter(servicioVentas));
   app.use(manejarErrores);
 
   return app;
